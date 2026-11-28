@@ -8,6 +8,7 @@ import Services from './components/Services.jsx';
 import Timeline from './components/Timeline.jsx';
 import Projects from './components/Projects.jsx';
 import Contact from './components/Contact.jsx'
+import Skills from './components/Skills.jsx';
 function App() {
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [typingText, setTypingText] = useState('');
@@ -80,10 +81,9 @@ function App() {
   // Typing animation
   useEffect(() => {
     const roles = [
-      "Ethical Hacker",
-      "Penetration Tester",
+      "Java Developer",
+      "React Developer",
       "Full-Stack Developer",
-      "Security Expert"
     ];
     let roleIndex = 0;
     let charIndex = 0;
@@ -255,21 +255,6 @@ function App() {
     }
   };
 
- 
-
-  
-  const services = [
-    { title: 'Penetration Testing', icon: 'fas fa-shield-alt', desc: 'Comprehensive security assessments and vulnerability testing' },
-    { title: 'Web Development', icon: 'fas fa-code', desc: 'Secure and scalable web applications development' },
-    { title: 'Security Auditing', icon: 'fas fa-search', desc: 'Thorough security analysis and compliance checking' },
-    { title: 'Network Security', icon: 'fas fa-network-wired', desc: 'Infrastructure protection and monitoring' },
-    { title: 'Malware Analysis', icon: 'fas fa-virus', desc: 'Reverse engineering and threat analysis' },
-    { title: 'Incident Response', icon: 'fas fa-first-aid', desc: '24/7 emergency security response services' },
-  ];
-
-
- 
-
   return (
     <div className={`min-h-screen transition-colors duration-300 ${isDarkMode ? 'dark bg-black text-blue-100' : 'bg-gray-900 text-blue-300'}`}>
       {/* Binary Canvas Background */}
@@ -381,6 +366,7 @@ function App() {
         <About />
         <Technologies />
         <Services />
+        <Skills />
         <Timeline />
         <Projects />
         <Contact />

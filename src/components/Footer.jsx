@@ -8,7 +8,7 @@ const Footer =()=>{
           <p className="text-blue-400/70 mb-4 font-mono">© 2026 Mayank Swaraj. ALL RIGHTS RESERVED.</p>
           <div className="flex justify-center gap-6 mt-4">
             <p className="text-blue-400/50 font-mono text-sm">
-              [root@arch]~# 
+              [mayank@dev]~# 
             </p>
           </div>
         </div>
