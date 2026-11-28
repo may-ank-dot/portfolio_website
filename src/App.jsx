@@ -167,8 +167,8 @@ function App() {
     if (!container) return;
 
     const colors = [
-      'bg-gradient-to-br from-blue-500/10 to-emerald-500/10',
-      'bg-gradient-to-br from-emerald-500/10 to-teal-500/10',
+      'bg-gradient-to-br from-blue-500/10 to-blue-500/10',
+      'bg-gradient-to-br from-blue-500/10 to-teal-500/10',
       'bg-gradient-to-br from-teal-500/10 to-cyan-500/10',
     ];
 
@@ -271,7 +271,7 @@ function App() {
  
 
   return (
-    <div className={`min-h-screen transition-colors duration-300 ${isDarkMode ? 'dark bg-black text-blue-100' : 'bg-gray-900 text-green-300'}`}>
+    <div className={`min-h-screen transition-colors duration-300 ${isDarkMode ? 'dark bg-black text-blue-100' : 'bg-gray-900 text-blue-300'}`}>
       {/* Binary Canvas Background */}
       <canvas 
         ref={canvasRef}
@@ -283,7 +283,7 @@ function App() {
       <div className="particles-container fixed inset-0 pointer-events-none z-0" />
       
       {/* Scroll Progress Bar */}
-      <div className="scroll-progress fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-500 to-emerald-600 z-50 transition-all duration-100" />
+      <div className="scroll-progress fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-500 to-blue-600 z-50 transition-all duration-100" />
   
       
       {/* Floating Navigation */}
@@ -294,8 +294,8 @@ function App() {
             onClick={() => scrollToSection(section)}
             className={`nav-item w-12 h-12 backdrop-blur-lg border rounded-full flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-110 shadow-lg
               ${activeSection === section 
-                ? 'bg-blue-600/20 border-green-500 text-blue-400' 
-                : 'bg-black/50 border-blue-500/30 text-blue-400/70 hover:border-green-500'
+                ? 'bg-blue-600/20 border-blue-500 text-blue-400' 
+                : 'bg-black/50 border-blue-500/30 text-blue-400/70 hover:border-blue-500'
               }`}
             title={section.charAt(0).toUpperCase() + section.slice(1)}
           >
@@ -311,11 +311,11 @@ function App() {
       </div>
       
       {/* Header */}
-      <header className="glass-header fixed top-4 left-1/2 transform -translate-x-1/2 w-[calc(100%-2rem)] max-w-6xl bg-black/80 backdrop-blur-xl border border-blue-500/20 rounded-2xl z-40 shadow-lg shadow-green-500/10">
+      <header className="glass-header fixed top-4 left-1/2 transform -translate-x-1/2 w-[calc(100%-2rem)] max-w-6xl bg-black/80 backdrop-blur-xl border border-blue-500/20 rounded-2xl z-40 shadow-lg shadow-blue-500/10">
           <div className="mx-auto px-6 py-4">
           <div className="flex justify-between items-center">
             <button onClick={() => scrollToSection('home')} className="logo relative group">
-              <span className="logo-text text-2xl font-bold bg-gradient-to-r from-blue-500 to-emerald-600 bg-clip-text text-transparent transition-all duration-500 group-hover:scale-110">
+              <span className="logo-text text-2xl font-bold bg-gradient-to-r from-blue-500 to-blue-600 bg-clip-text text-transparent transition-all duration-500 group-hover:scale-110">
                 Mayank Swaraj
               </span>
             </button>
@@ -328,14 +328,14 @@ function App() {
                   onClick={() => scrollToSection(section)}
                   className={`relative transition-all duration-500 py-3 px-6 rounded-xl hover:scale-105 group
                     ${activeSection === section
-                      ? 'text-blue-400 bg-blue-500/10 border border-green-500/20'
+                      ? 'text-blue-400 bg-blue-500/10 border border-blue-500/20'
                       : 'text-blue-400/70 hover:text-blue-400 hover:bg-blue-500/5'
                     }`}
                 >
                   <span className="relative z-10 uppercase tracking-wider text-sm font-mono">
                     {section}
                   </span>
-                  <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-emerald-600/10 rounded-xl scale-0 group-hover:scale-100 transition-transform duration-500" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-blue-600/10 rounded-xl scale-0 group-hover:scale-100 transition-transform duration-500" />
                 </button>
               ))}
             </nav>
@@ -344,7 +344,7 @@ function App() {
             <div className="md:hidden">
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="hamburger-btn flex flex-col justify-center items-center w-12 h-12 rounded-xl bg-blue-500/10 hover:bg-green-500/20 transition-all duration-500 group border border-green-500/30"
+                className="hamburger-btn flex flex-col justify-center items-center w-12 h-12 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 transition-all duration-500 group border border-blue-500/30"
               >
                 <span className={`block w-6 h-0.5 bg-blue-400 mb-1.5 transition-all duration-500 ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`} />
                 <span className={`block w-6 h-0.5 bg-blue-400 mb-1.5 transition-all duration-500 ${isMobileMenuOpen ? 'opacity-0' : ''}`} />
@@ -360,7 +360,7 @@ function App() {
                 <button
                   key={section}
                   onClick={() => scrollToSection(section)}
-                  className="flex items-center text-blue-400/70 hover:text-blue-400 transition-all duration-300 py-3 px-4 rounded-lg bg-blue-500/5 hover:bg-green-500/10 border border-green-500/10 hover:border-green-500/30"
+                  className="flex items-center text-blue-400/70 hover:text-blue-400 transition-all duration-300 py-3 px-4 rounded-lg bg-blue-500/5 hover:bg-blue-500/10 border border-blue-500/10 hover:border-blue-500/30"
                 >
                   <i className={`fas fa-${
                     section === 'home' ? 'home' :
@@ -376,15 +376,15 @@ function App() {
           </div>
         </div>
       </header>
-      
-     <Hero />
-     <About />
-     <Technologies />
-     <Services />
-     <Timeline />
-     <Projects />
-     <Contact />
-      
+        <Hero />
+      <main className="relative z-10 lg:pr-24"> 
+        <About />
+        <Technologies />
+        <Services />
+        <Timeline />
+        <Projects />
+        <Contact />
+      </main>
       
     
       

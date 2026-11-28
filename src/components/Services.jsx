@@ -14,14 +14,14 @@ const Services = () => (
         <h2 className="text-4xl md:text-5xl font-extrabold mb-8 font-mono">
           <span className="bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-400 bg-clip-text text-transparent">&gt; WHAT_I_BUILD</span>
         </h2>
-        <div className="w-32 h-1 bg-gradient-to-r from-blue-500 to-emerald-500 mx-auto rounded-full" />
+        <div className="w-32 h-1 bg-gradient-to-r from-blue-500 to-blue-500 mx-auto rounded-full" />
       </div>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {services.map((s) => (
-          <div key={s.title} className="group relative bg-black/40 backdrop-blur-2xl rounded-3xl p-8 border border-blue-500/20 shadow-2xl hover:border-green-400/50 transition-all duration-500 overflow-hidden hover:-translate-y-2">
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-emerald-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl" />
+          <div key={s.title} className="group relative bg-black/40 backdrop-blur-2xl rounded-3xl p-8 border border-blue-500/20 shadow-2xl hover:border-blue-400/50 transition-all duration-500 overflow-hidden hover:-translate-y-2">
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-blue-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl" />
             <div className="relative z-10">
-              <div className="w-20 h-20 mb-6 bg-gradient-to-br from-blue-600 to-emerald-700 rounded-3xl flex items-center justify-center transition-all duration-500 group-hover:scale-110 shadow-lg shadow-green-500/20">
+              <div className="w-20 h-20 mb-6 bg-gradient-to-br from-blue-600 to-blue-700 rounded-3xl flex items-center justify-center transition-all duration-500 group-hover:scale-110 shadow-lg shadow-blue-500/20">
                 <i className={`${s.icon} text-white text-3xl`} />
               </div>
               <h3 className="text-2xl font-bold text-blue-400 mb-4 font-mono">{s.title}</h3>

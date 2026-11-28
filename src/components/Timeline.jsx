@@ -1,6 +1,6 @@
 const timeline = [
   { year: '2022', title: 'Started B.Tech in CSE', desc: 'Began Computer Science and Engineering at Noida Institute of Engineering and Technology (NIET), Greater Noida' },
-  { year: 'Jun 2025', title: 'Backend Development Intern at VFXB', desc: 'Built REST APIs with Node.js and Express.js, integrated MySQL, and secured endpoints with JWT and RBAC' },
+  { year: 'July 2025', title: 'Backend Development Intern at VFXB', desc: 'Built REST APIs with Node.js and Express.js, integrated MySQL, and secured endpoints with JWT and RBAC' },
   { year: 'Sep 2025', title: 'Internship Completed', desc: 'Wrapped up four months of remote backend work at VFXB (an EVU Venture)' },
   { year: '2025–26', title: 'Full-Stack Projects', desc: 'Built JobHub, SafeHUT and ShopNest with Spring Boot, React and PostgreSQL/MySQL' },
   { year: '2026', title: 'Graduating', desc: 'Completing B.Tech in Computer Science and Engineering' },

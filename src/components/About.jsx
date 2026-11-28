@@ -1,9 +1,9 @@
 const About = () => {
   const stats = [
     { value: '3', label: 'Full-Stack Projects', color: 'text-blue-400' },
-    { value: '4 mo', label: 'Backend Internship', color: 'text-emerald-400' },
+    { value: '3 months', label: 'Backend Internship', color: 'text-blue-400' },
     { value: 'B.Tech', label: 'CSE, NIET', color: 'text-blue-300' },
-    { value: '2026', label: 'Graduating', color: 'text-emerald-300' },
+    { value: '2026', label: 'Graduating', color: 'text-blue-300' },
   ];
   const skills = [
     { icon: 'fas fa-leaf', label: 'Spring Boot APIs' },
@@ -16,9 +16,9 @@ const About = () => {
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6 font-mono">
-            <span className="bg-gradient-to-r from-blue-500 to-emerald-600 bg-clip-text text-transparent">&gt; ABOUT</span>
+            <span className="bg-gradient-to-r from-blue-500 to-blue-600 bg-clip-text text-transparent">&gt; ABOUT</span>
           </h2>
-          <div className="w-28 h-1 bg-gradient-to-r from-blue-500 to-emerald-600 mx-auto rounded-full" />
+          <div className="w-28 h-1 bg-gradient-to-r from-blue-500 to-blue-600 mx-auto rounded-full" />
         </div>
 
         <div className="grid lg:grid-cols-2 gap-16 items-center">

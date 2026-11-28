@@ -29,7 +29,7 @@ const Contact = () => {
     <section id="contact" className="py-20">
       <div className="container mx-auto px-4 md:px-6">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 font-mono">
-          <span className="bg-gradient-to-r from-blue-500 to-emerald-600 bg-clip-text text-transparent">&gt; CONTACT</span>
+          <span className="bg-gradient-to-r from-blue-500 to-blue-600 bg-clip-text text-transparent">&gt; CONTACT</span>
         </h2>
         <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
           <div className="rounded-2xl p-8 shadow-2xl bg-black/50 border border-blue-500/20">
@@ -72,7 +72,7 @@ const Contact = () => {
                 <label htmlFor="message" className="block text-blue-400/70 mb-2 font-mono">MESSAGE</label>
                 <textarea id="message" required rows="4" value={form.message} onChange={set('message')} className={inputCls} placeholder="Type your message..." />
               </div>
-              <button type="submit" className="bg-gradient-to-r from-blue-600 to-emerald-700 border border-blue-500/30 w-full py-3 rounded-lg font-medium hover:scale-105 transition text-white font-mono uppercase tracking-wider">
+              <button type="submit" className="bg-gradient-to-r from-blue-600 to-blue-700 border border-blue-500/30 w-full py-3 rounded-lg font-medium hover:scale-105 transition text-white font-mono uppercase tracking-wider">
                 SEND MESSAGE
               </button>
             </form>

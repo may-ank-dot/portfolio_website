@@ -5,8 +5,8 @@ const projects = [
     icon: 'fa-briefcase',
     desc: 'Job portal with candidate and recruiter workflows, stateless JWT auth with role-based access control, and an AI-powered recommendation engine (NLP skill extraction, Jaccard similarity, weighted scoring) that matches candidates to jobs. Includes multi-criteria search with sorting and pagination, application tracking and recruiter dashboards.',
     tags: ['Java 21', 'Spring Boot', 'Spring Security', 'React', 'MySQL'],
-    demo: '#',
-    source: '#',
+    demo: 'https://jobhub-livid.vercel.app/',
+    source: 'https://github.com/may-ank-dot/job_hub',
   },
   {
     name: 'SafeHUT',

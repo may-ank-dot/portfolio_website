@@ -26,8 +26,8 @@ const Hero = () => {
   }, [typingText, deleting, roleIdx]);
 
   const stats = [
-    { value: '3', label: 'Projects' },
-    { value: '4', label: 'Months Internship' },
+    { value: '3+', label: 'Projects' },
+    { value: '3', label: 'Months Internship' },
     { value: '2026', label: 'B.Tech Graduate' },
   ];
 
@@ -41,13 +41,13 @@ const Hero = () => {
                 mayank@dev: ~$
               </div>
               <h1 className="text-4xl md:text-6xl font-bold mb-6 font-mono">
-                <span className="bg-gradient-to-r from-blue-500 to-emerald-600 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-blue-500 to-blue-600 bg-clip-text text-transparent">
                   Mayank Swaraj
                 </span>
               </h1>
               <div className="text-2xl md:text-3xl text-blue-400 mb-6 font-mono min-h-[2.5rem]">
                 <span className="text-blue-300">$ whoami:</span>{' '}
-                <span className="bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-blue-400 to-blue-400 bg-clip-text text-transparent">
                   {typingText}
                 </span>
                 <span className="animate-pulse">_</span>
@@ -62,7 +62,7 @@ const Hero = () => {
             <div className="flex justify-center lg:justify-start gap-8 mb-8">
               {stats.map((s) => (
                 <div key={s.label} className="text-center">
-                  <div className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-500 to-emerald-600 bg-clip-text text-transparent font-mono">
+                  <div className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-500 to-blue-600 bg-clip-text text-transparent font-mono">
                     {s.value}
                   </div>
                   <div className="text-blue-400/70 text-sm font-mono tracking-wider">{s.label}</div>
@@ -73,7 +73,7 @@ const Hero = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <button
                 onClick={() => scrollToSection('projects')}
-                className="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-blue-600 to-emerald-700 text-white px-8 py-4 rounded-2xl font-semibold transition-all duration-300 hover:scale-105 hover:shadow-lg shadow-md hover:shadow-blue-500/30 border border-blue-500/30 font-mono"
+                className="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white px-8 py-4 rounded-2xl font-semibold transition-all duration-300 hover:scale-105 hover:shadow-lg shadow-md hover:shadow-blue-500/30 border border-blue-500/30 font-mono"
               >
                 <span>VIEW PROJECTS</span>
                 <i className="fas fa-terminal" />
@@ -91,7 +91,7 @@ const Hero = () => {
           {/* Profile image: put your photo at /public/images/profile.jpg */}
           <div className="relative flex justify-center">
             <div className="relative w-80 h-80 md:w-96 md:h-96">
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-emerald-600 rounded-full animate-pulse" />
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full animate-pulse" />
               <div className="absolute inset-2 bg-black rounded-full overflow-hidden shadow-2xl border-4 border-blue-500/30">
                 <img
                   src="/images/profile.jpg"
