@@ -1,5 +1,3 @@
-# Hacker Theme Portfolio ⚡
-
 A modern **hacker-style personal portfolio** built for showcasing frontend skills, projects, and technical identity.
 
 ---
@@ -15,9 +13,9 @@ A modern **hacker-style personal portfolio** built for showcasing frontend skill
 
 ## Demo
 
-Check out the live demo: [Demo](https://matrixuiportfolio.netlify.app/)
+Check out the live demo: [Demo]()
 
-![Portfolio Screenshot](https://i.ibb.co/ksFtXvRZ/jj.png)
+![Portfolio Screenshot]()
 
 ---
 
@@ -35,5 +33,5 @@ Check out the live demo: [Demo](https://matrixuiportfolio.netlify.app/)
 Clone the repository:
 
 ```bash
-git clone https://github.com/khalidafghanmal/react-portfolio
+git clone https://github.com/may-ank-dot/portfolio_website
 cd react-portfolio
