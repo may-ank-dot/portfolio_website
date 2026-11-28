@@ -58,7 +58,7 @@ const About = () => {
               </p>
               <p className="text-blue-300/80 text-lg leading-loose font-mono">
                 [mayank@dev]~# I've implemented JWT authentication, role-based access control and paginated REST APIs
-                on PostgreSQL and MySQL, and I interned as a Backend Developer at VFXB (an EVU Venture). I'm completing my
+                on PostgreSQL and MySQL, and I interned as a Backend Developer at VFXB (an EVU Venture).<br />I have completed my
                 B.Tech in Computer Science and Engineering at NIET, Greater Noida in 2026.
               </p>
             </div>

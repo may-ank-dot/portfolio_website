@@ -20,7 +20,7 @@ const projects = [
     icon: 'fa-shopping-cart',
     desc: 'E-commerce platform with Spring Boot REST APIs for product catalogs, shopping carts and order processing, plus authentication and relational PostgreSQL schemas for inventory and order management.',
     tags: ['Java', 'Spring Boot', 'React', 'PostgreSQL'],
-    source: '#',
+    source: 'https://github.com/may-ank-dot/ShopNest',
   },
 ];
 
