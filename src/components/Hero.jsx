@@ -94,7 +94,7 @@ const Hero = () => {
               <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full animate-pulse" />
               <div className="absolute inset-2 bg-black rounded-full overflow-hidden shadow-2xl border-4 border-blue-500/30">
                 <img
-                  src="public/images/p1.png"
+                  src="/images/p1.png"
                   alt="Mayank Swaraj"
                   className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
                   onError={(e) => {

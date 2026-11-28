@@ -27,7 +27,7 @@ const About = () => {
               <div className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-400 opacity-30 blur-3xl animate-pulse" />
               <div className="absolute inset-2 bg-black rounded-full flex items-center justify-center shadow-2xl group-hover:scale-105 transition-transform duration-700 border-4 border-blue-500/20">
                 <img
-                  src="public/images/p2.png"
+                  src="/images/p2.png"
                   alt="Mayank Swaraj"
                   className="w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-full object-cover border-4 border-blue-500/30 shadow-lg"
                   onError={(e) => {
