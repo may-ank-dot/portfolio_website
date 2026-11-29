@@ -14,10 +14,10 @@ const Skills = () => (
     <div className="container mx-auto px-4">
       <div className="text-center mb-16">
         <h2 className="text-4xl md:text-5xl font-bold mb-6 font-mono">
-          <span className="bg-gradient-to-r from-blue-500 to-emerald-600 bg-clip-text text-transparent">&gt; SKILLS</span>
+          <span className="bg-gradient-to-r from-white to-gray-500 bg-clip-text text-transparent">&gt; SKILLS</span>
         </h2>
-        <div className="w-32 h-1 bg-gradient-to-r from-blue-500 to-emerald-600 mx-auto mb-4 rounded-full" />
-        <p className="text-blue-300/80 max-w-2xl mx-auto font-mono">
+        <div className="w-32 h-1 bg-gradient-to-r from-white to-gray-500 mx-auto mb-4 rounded-full" />
+        <p className="text-gray-300 max-w-2xl mx-auto font-mono">
           Java and Spring Boot on the backend, React on the frontend.
         </p>
       </div>
@@ -30,17 +30,17 @@ const Skills = () => (
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: i * 0.08 }}
             viewport={{ once: true }}
-            className="p-6 rounded-2xl bg-black/50 border border-blue-500/20 hover:border-blue-500/50 transition-colors"
+            className="p-6 rounded-2xl bg-black/60 border border-white/20 hover:border-white/60 transition-colors"
           >
             <div className="flex items-center mb-6">
-              <div className="w-12 h-12 border-2 border-blue-500/40 rounded-lg flex items-center justify-center mr-4 text-blue-400">
+              <div className="w-12 h-12 border-2 border-white/40 rounded-lg flex items-center justify-center mr-4 text-white">
                 <i className={`fas ${c.icon} text-xl`} />
               </div>
-              <h3 className="text-xl font-bold font-mono text-blue-400">{c.title}</h3>
+              <h3 className="text-xl font-bold font-mono text-white">{c.title}</h3>
             </div>
             <div className="flex flex-wrap gap-2">
               {c.skills.map((s) => (
-                <span key={s} className="bg-blue-500/10 text-blue-300 text-sm px-3 py-1 rounded-full border border-blue-500/30 font-mono">
+                <span key={s} className="bg-white/10 text-gray-200 text-sm px-3 py-1 rounded-full border border-white/30 font-mono">
                   {s}
                 </span>
               ))}

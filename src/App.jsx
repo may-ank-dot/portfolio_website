@@ -7,8 +7,21 @@ import Technologies from './components/Technologies.jsx';
 import Services from './components/Services.jsx';
 import Timeline from './components/Timeline.jsx';
 import Projects from './components/Projects.jsx';
-import Contact from './components/Contact.jsx'
+import Contact from './components/Contact.jsx';
 import Skills from './components/Skills.jsx';
+
+const SECTIONS = ['home', 'about', 'technologies', 'skills', 'services', 'projects', 'contact'];
+
+const SECTION_ICONS = {
+  home: 'home',
+  about: 'user',
+  technologies: 'tools',
+  skills: 'code',
+  services: 'briefcase',
+  projects: 'project-diagram',
+  contact: 'envelope',
+};
+
 function App() {
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [typingText, setTypingText] = useState('');
@@ -49,8 +62,8 @@ function App() {
       ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // blue text
-      ctx.fillStyle = 'rgb(0, 94, 255)';
+      // white text
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
       ctx.font = `${fontSize}px monospace`;
 
       // Draw characters
@@ -81,13 +94,14 @@ function App() {
   // Typing animation
   useEffect(() => {
     const roles = [
-      "Java Developer",
-      "React Developer",
-      "Full-Stack Developer",
+      'Java Developer',
+      'React Developer',
+      'Full-Stack Developer',
     ];
     let roleIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
+    let timeoutId;
 
     const type = () => {
       const currentRole = roles[roleIndex];
@@ -110,18 +124,21 @@ function App() {
         roleIndex = (roleIndex + 1) % roles.length;
       }
 
-      setTimeout(type, typeSpeed);
+      timeoutId = setTimeout(type, typeSpeed);
     };
 
     type();
+
+    return () => clearTimeout(timeoutId);
   }, []);
 
   // Counter animation
   useEffect(() => {
     const targetValues = { projects: 7, years: 3, satisfaction: 100 };
     const speed = 200;
+    const timeouts = [];
 
-    Object.keys(targetValues).forEach(key => {
+    Object.keys(targetValues).forEach((key) => {
       const target = targetValues[key];
       const increment = target / speed;
       let current = 0;
@@ -129,15 +146,17 @@ function App() {
       const updateCount = () => {
         current += increment;
         if (current < target) {
-          setCounters(prev => ({ ...prev, [key]: Math.ceil(current) }));
-          setTimeout(updateCount, 1);
+          setCounters((prev) => ({ ...prev, [key]: Math.ceil(current) }));
+          timeouts.push(setTimeout(updateCount, 1));
         } else {
-          setCounters(prev => ({ ...prev, [key]: target }));
+          setCounters((prev) => ({ ...prev, [key]: target }));
         }
       };
 
       updateCount();
     });
+
+    return () => timeouts.forEach(clearTimeout);
   }, []);
 
   // Floating particles
@@ -147,7 +166,7 @@ function App() {
 
     for (let i = 0; i < 30; i++) {
       const particle = document.createElement('div');
-      particle.className = 'particle absolute w-1 h-1 bg-blue-500/30 rounded-full';
+      particle.className = 'particle absolute w-1 h-1 bg-white/30 rounded-full';
       particle.style.left = `${Math.random() * 100}%`;
       particle.style.top = `${Math.random() * 100}%`;
       particle.style.animation = `float ${6 + Math.random() * 4}s ease-in-out infinite`;
@@ -157,7 +176,7 @@ function App() {
 
     return () => {
       const particles = container.querySelectorAll('.particle');
-      particles.forEach(p => p.remove());
+      particles.forEach((p) => p.remove());
     };
   }, []);
 
@@ -167,9 +186,9 @@ function App() {
     if (!container) return;
 
     const colors = [
-      'bg-gradient-to-br from-blue-500/10 to-blue-500/10',
-      'bg-gradient-to-br from-blue-500/10 to-teal-500/10',
-      'bg-gradient-to-br from-teal-500/10 to-cyan-500/10',
+      'bg-gradient-to-br from-white/10 to-gray-400/10',
+      'bg-gradient-to-br from-gray-300/10 to-gray-500/10',
+      'bg-gradient-to-br from-gray-500/10 to-white/10',
     ];
 
     const balls = [];
@@ -179,7 +198,7 @@ function App() {
       const ball = document.createElement('div');
       const size = Math.floor(Math.random() * 100) + 80;
       const color = colors[i % colors.length];
-      
+
       ball.className = `absolute rounded-full ${color} animate-float`;
       ball.style.width = `${size}px`;
       ball.style.height = `${size}px`;
@@ -197,7 +216,7 @@ function App() {
     floatingBallsRef.current = balls;
 
     return () => {
-      balls.forEach(ball => ball.remove());
+      balls.forEach((ball) => ball.remove());
     };
   }, []);
 
@@ -206,8 +225,8 @@ function App() {
     const updateProgress = () => {
       const scrollTop = window.pageYOffset;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const scrollPercent = (scrollTop / docHeight) * 100;
-      
+      const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
       const progressBar = document.querySelector('.scroll-progress');
       if (progressBar) {
         progressBar.style.width = `${scrollPercent}%`;
@@ -220,30 +239,30 @@ function App() {
 
   // Active section detection
   useEffect(() => {
-    const sections = ['home', 'about', 'skills', 'languages', 'services', 'projects', 'contact'];
-    
     const handleScroll = () => {
       let current = '';
-      
-      sections.forEach(sectionId => {
+
+      SECTIONS.forEach((sectionId) => {
         const section = document.getElementById(sectionId);
         if (section) {
-          const sectionTop = section.offsetTop;
+          // offsetTop is relative to the nearest positioned parent (<main>), not the page,
+          // so use the real distance from the top of the document instead
+          const sectionTop = section.getBoundingClientRect().top + window.pageYOffset;
           const sectionHeight = section.offsetHeight;
           const scrollPosition = window.pageYOffset + 100;
-          
+
           if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
             current = sectionId;
           }
         }
       });
-      
+
       setActiveSection(current);
     };
 
     window.addEventListener('scroll', handleScroll);
     handleScroll(); // Initial check
-    
+
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -256,104 +275,86 @@ function App() {
   };
 
   return (
-    <div className={`min-h-screen transition-colors duration-300 ${isDarkMode ? 'dark bg-black text-blue-100' : 'bg-gray-900 text-blue-300'}`}>
-      {/* Binary Canvas Background */}
-      <canvas 
-        ref={canvasRef}
-        className="fixed inset-0 z-0 opacity-30"
-      />
-      
+    <div className="min-h-screen bg-black text-white transition-colors duration-300">
+
       {/* Floating Background Elements */}
       <div className="floating-balls-container fixed inset-0 -z-10 overflow-hidden pointer-events-none" />
       <div className="particles-container fixed inset-0 pointer-events-none z-0" />
-      
+
       {/* Scroll Progress Bar */}
-      <div className="scroll-progress fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-500 to-blue-600 z-50 transition-all duration-100" />
-  
-      
+      <div className="scroll-progress fixed top-0 left-0 h-1 bg-gradient-to-r from-white to-gray-400 z-50 transition-all duration-100" />
+
       {/* Floating Navigation */}
       <div className="hidden lg:flex fixed right-8 top-1/2 transform -translate-y-1/2 flex-col gap-4 z-40">
-        {['home', 'about', 'skills', 'services', 'projects', 'contact'].map((section) => (
+        {SECTIONS.map((section) => (
           <button
             key={section}
             onClick={() => scrollToSection(section)}
             className={`nav-item w-12 h-12 backdrop-blur-lg border rounded-full flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-110 shadow-lg
-              ${activeSection === section 
-                ? 'bg-blue-600/20 border-blue-500 text-blue-400' 
-                : 'bg-black/50 border-blue-500/30 text-blue-400/70 hover:border-blue-500'
+              ${activeSection === section
+                ? 'bg-white text-black border-white'
+                : 'bg-black/60 border-white/30 text-white/70 hover:border-white hover:text-white'
               }`}
             title={section.charAt(0).toUpperCase() + section.slice(1)}
           >
-            <i className={`fas fa-${
-              section === 'home' ? 'home' :
-              section === 'about' ? 'user' :
-              section === 'skills' ? 'code' :
-              section === 'services' ? 'briefcase' :
-              section === 'projects' ? 'project-diagram' : 'envelope'
-            }`} />
+            <i className={`fas fa-${SECTION_ICONS[section]}`} />
           </button>
         ))}
       </div>
-      
+
       {/* Header */}
-      <header className="glass-header fixed top-4 left-1/2 transform -translate-x-1/2 w-[calc(100%-2rem)] max-w-6xl bg-black/80 backdrop-blur-xl border border-blue-500/20 rounded-2xl z-40 shadow-lg shadow-blue-500/10">
-          <div className="mx-auto px-6 py-4">
+      <header className="glass-header fixed top-4 left-1/2 transform -translate-x-1/2 w-[calc(100%-2rem)] max-w-6xl bg-black/80 backdrop-blur-xl border border-white/20 rounded-2xl z-40 shadow-lg shadow-white/5">
+        <div className="mx-auto px-6 py-4">
           <div className="flex justify-between items-center">
             <button onClick={() => scrollToSection('home')} className="logo relative group">
-              <span className="logo-text text-2xl font-bold bg-gradient-to-r from-blue-500 to-blue-600 bg-clip-text text-transparent transition-all duration-500 group-hover:scale-110">
+              <span className="logo-text text-2xl font-bold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent transition-all duration-500 group-hover:scale-110">
                 Mayank Swaraj
               </span>
             </button>
-            
+
             {/* Desktop Navigation */}
             <nav className="hidden md:flex items-center space-x-2">
-              {['home', 'about', 'skills', 'services', 'projects', 'contact'].map((section) => (
+              {SECTIONS.map((section) => (
                 <button
                   key={section}
                   onClick={() => scrollToSection(section)}
                   className={`relative transition-all duration-500 py-3 px-6 rounded-xl hover:scale-105 group
                     ${activeSection === section
-                      ? 'text-blue-400 bg-blue-500/10 border border-blue-500/20'
-                      : 'text-blue-400/70 hover:text-blue-400 hover:bg-blue-500/5'
+                      ? 'text-white bg-white/10 border border-white/30'
+                      : 'text-white/60 hover:text-white hover:bg-white/5'
                     }`}
                 >
                   <span className="relative z-10 uppercase tracking-wider text-sm font-mono">
                     {section}
                   </span>
-                  <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-blue-600/10 rounded-xl scale-0 group-hover:scale-100 transition-transform duration-500" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-gray-400/10 rounded-xl scale-0 group-hover:scale-100 transition-transform duration-500" />
                 </button>
               ))}
             </nav>
-            
+
             {/* Mobile Menu Button */}
             <div className="md:hidden">
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="hamburger-btn flex flex-col justify-center items-center w-12 h-12 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 transition-all duration-500 group border border-blue-500/30"
+                className="hamburger-btn flex flex-col justify-center items-center w-12 h-12 rounded-xl bg-white/10 hover:bg-white/20 transition-all duration-500 group border border-white/30"
               >
-                <span className={`block w-6 h-0.5 bg-blue-400 mb-1.5 transition-all duration-500 ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`} />
-                <span className={`block w-6 h-0.5 bg-blue-400 mb-1.5 transition-all duration-500 ${isMobileMenuOpen ? 'opacity-0' : ''}`} />
-                <span className={`block w-6 h-0.5 bg-blue-400 transition-all duration-500 ${isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+                <span className={`block w-6 h-0.5 bg-white mb-1.5 transition-all duration-500 ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`} />
+                <span className={`block w-6 h-0.5 bg-white mb-1.5 transition-all duration-500 ${isMobileMenuOpen ? 'opacity-0' : ''}`} />
+                <span className={`block w-6 h-0.5 bg-white transition-all duration-500 ${isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
               </button>
             </div>
           </div>
-          
+
           {/* Mobile Navigation */}
-          <div className={`mobile-nav absolute top-full left-0 w-full bg-black/95 backdrop-blur-xl border-t border-blue-500/20 mt-2 rounded-2xl transition-all duration-300 ${isMobileMenuOpen ? 'block' : 'hidden'}`}>
+          <div className={`mobile-nav absolute top-full left-0 w-full bg-black/95 backdrop-blur-xl border-t border-white/20 mt-2 rounded-2xl transition-all duration-300 ${isMobileMenuOpen ? 'block' : 'hidden'}`}>
             <div className="flex flex-col p-6 space-y-4">
-              {['home', 'about', 'skills', 'services', 'projects', 'contact'].map((section) => (
+              {SECTIONS.map((section) => (
                 <button
                   key={section}
                   onClick={() => scrollToSection(section)}
-                  className="flex items-center text-blue-400/70 hover:text-blue-400 transition-all duration-300 py-3 px-4 rounded-lg bg-blue-500/5 hover:bg-blue-500/10 border border-blue-500/10 hover:border-blue-500/30"
+                  className="flex items-center text-white/70 hover:text-white transition-all duration-300 py-3 px-4 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/40"
                 >
-                  <i className={`fas fa-${
-                    section === 'home' ? 'home' :
-                    section === 'about' ? 'user' :
-                    section === 'skills' ? 'code' :
-                    section === 'services' ? 'briefcase' :
-                    section === 'projects' ? 'project-diagram' : 'envelope'
-                  } w-6 mr-3`} />
+                  <i className={`fas fa-${SECTION_ICONS[section]} w-6 mr-3`} />
                   <span className="uppercase tracking-wider font-mono">{section}</span>
                 </button>
               ))}
@@ -361,22 +362,19 @@ function App() {
           </div>
         </div>
       </header>
-        <Hero />
-      <main className="relative z-10 lg:pr-24"> 
+
+      <Hero />
+      <main className="relative z-10 lg:pr-24">
         <About />
         <Technologies />
-        <Services />
         <Skills />
+        <Services />
         <Timeline />
         <Projects />
         <Contact />
       </main>
-      
-    
-      
-      {/* Contact Section */}
-     
-      <Footer /> 
+
+      <Footer />
     </div>
   );
 }
