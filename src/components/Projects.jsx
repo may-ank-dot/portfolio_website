@@ -1,5 +1,19 @@
-// TODO: replace each demo/source URL with your real links from the resume.
+// TODO: add a `demo` URL to Bookiss and SnapPaste once their live links are ready.
 const projects = [
+  {
+    name: 'Bookiss',
+    icon: 'fa-book',
+    desc: 'Hyperlocal book marketplace where readers buy and sell second-hand books and local bookstores list new inventory in their city. Stateless JWT auth with separate CLIENT and COMPANY roles, real-time JPQL search filtered by city, PIN code, category, condition and title, and a privacy-first buy-request flow that hides seller phone numbers until approval. Backed by JUnit 5 and MockMvc tests running in a GitHub Actions CI pipeline.',
+    tags: ['Java', 'Spring Boot 3', 'Spring Security', 'MySQL', 'React Native'],
+    source: 'https://github.com/may-ank-dot/bookish-full-stack',
+  },
+  {
+    name: 'SnapPaste',
+    icon: 'fa-lock',
+    desc: 'Self-destructing snippet and confidential note vault. Notes are protected with PBKDF2 key derivation, AES-256-GCM encryption at rest and BCrypt passwords. Single-view links use pessimistic row locking for atomic burn-on-read, public endpoints are rate limited with Bucket4j, and expired records are purged by a scheduled worker. Concurrency-tested, built in CI with GitHub Actions and shipped as a non-root Docker image.',
+    tags: ['Java 21', 'Spring Boot 3', 'Spring Security', 'MySQL', 'Docker'],
+    source: 'https://github.com/may-ank-dot/snappaste',
+  },
   {
     name: 'JobHub',
     icon: 'fa-briefcase',
@@ -7,20 +21,6 @@ const projects = [
     tags: ['Java 21', 'Spring Boot', 'Spring Security', 'React', 'MySQL'],
     demo: 'https://jobhub-livid.vercel.app/',
     source: 'https://github.com/may-ank-dot/job_hub',
-  },
-  {
-    name: 'SafeHUT',
-    icon: 'fa-comments',
-    desc: 'Cross-platform anonymous chat app where users create and join rooms without registration. Real-time messaging over Spring WebSockets, PostgreSQL schemas with paginated message retrieval, and a privacy-focused in-app browser with incognito on by default.',
-    tags: ['Java', 'Spring Boot', 'WebSockets', 'PostgreSQL', 'Flutter'],
-    source: '#',
-  },
-  {
-    name: 'ShopNest',
-    icon: 'fa-shopping-cart',
-    desc: 'E-commerce platform with Spring Boot REST APIs for product catalogs, shopping carts and order processing, plus authentication and relational PostgreSQL schemas for inventory and order management.',
-    tags: ['Java', 'Spring Boot', 'React', 'PostgreSQL'],
-    source: 'https://github.com/may-ank-dot/ShopNest',
   },
 ];
 
