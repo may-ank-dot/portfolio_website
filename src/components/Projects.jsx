@@ -1,7 +1,7 @@
 // TODO: add a `demo` URL to Bookiss and SnapPaste once their live links are ready.
 const projects = [
   {
-    name: 'Bookiss',
+    name: 'Bookish',
     icon: 'fa-book',
     desc: 'Hyperlocal book marketplace where readers buy and sell second-hand books and local bookstores list new inventory in their city. Stateless JWT auth with separate CLIENT and COMPANY roles, real-time JPQL search filtered by city, PIN code, category, condition and title, and a privacy-first buy-request flow that hides seller phone numbers until approval. Backed by JUnit 5 and MockMvc tests running in a GitHub Actions CI pipeline.',
     tags: ['Java', 'Spring Boot 3', 'Spring Security', 'MySQL', 'React Native'],
